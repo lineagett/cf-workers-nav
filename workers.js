@@ -240,6 +240,163 @@ const HTML_CONTENT = `
         html.dark .card-status-tag.offline {
             color: #f87171;
         }
+
+        /* ===== 空数据引导界面 ===== */
+        .empty-guide-wrap { display: flex; justify-content: center; margin-top: 32px; }
+        .empty-guide-wrap.hidden { display: none !important; }
+        .empty-card {
+            width: 100%; border-radius: var(--radius-2xl);
+            background: var(--card); border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+        }
+        .empty-guest-layout {
+            width: 100%; max-width: 1120px;
+            display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: 20px; align-items: stretch;
+        }
+        .empty-guest-main {
+            padding: 36px 32px; text-align: left;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .empty-guest-badge {
+            display: inline-flex; align-items: center; align-self: flex-start;
+            padding: 4px 12px; border-radius: 9999px;
+            font-size: 12px; font-weight: 500;
+            color: var(--muted-foreground); background: var(--muted);
+            border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+        }
+        .empty-guest-head { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+        .empty-guide-icon {
+            width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--muted); color: var(--muted-foreground);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, .06);
+        }
+        .empty-guest-title {
+            margin: 0 0 4px; font-size: 24px; font-weight: 700; line-height: 1.35;
+            color: var(--foreground);
+        }
+        .empty-guest-subtitle { margin: 0; font-size: 14px; color: var(--muted-foreground); }
+        .empty-guest-desc {
+            max-width: 560px; margin: 20px 0 18px; text-align: left;
+            font-size: 14px; line-height: 1.8; color: var(--muted-foreground);
+        }
+        .empty-guest-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+        .empty-guest-tip {
+            display: flex; align-items: flex-start; gap: 8px;
+            max-width: 520px; margin: 0 0 20px; padding: 10px 12px;
+            border-radius: var(--radius-xl); background: var(--muted);
+            font-size: 12.5px; line-height: 1.6; color: var(--muted-foreground);
+        }
+        .empty-guest-tip svg { flex-shrink: 0; margin-top: 2px; color: var(--muted-foreground); }
+        .empty-guest-tag {
+            display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+            border-radius: 9999px; font-size: 12px; font-weight: 500;
+            color: var(--muted-foreground); background: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .empty-guest-tag svg { color: var(--muted-foreground); flex-shrink: 0; }
+        .empty-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .empty-guest-actions { justify-content: flex-start; }
+        .empty-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 20px; border-radius: var(--radius-xl);
+            border: 1px solid transparent; font-size: 14px; font-weight: 500;
+            white-space: nowrap; transition: all .2s ease; cursor: pointer;
+        }
+        .empty-btn:active { transform: scale(.98); }
+        .empty-btn:focus-visible { outline: 2px solid color-mix(in oklab, var(--ring) 65%, transparent); outline-offset: 2px; }
+        .empty-btn-primary {
+            color: var(--primary-foreground); background: var(--primary);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+        }
+        .empty-btn-primary:hover { background: color-mix(in oklab, var(--primary) 88%, var(--foreground)); }
+        .empty-btn-secondary {
+            color: var(--foreground); background: var(--card); border-color: var(--border);
+        }
+        .empty-btn-secondary:hover { color: var(--primary); border-color: var(--primary); background: var(--accent); }
+        .empty-guest-features {
+            display: flex; flex-direction: column; justify-content: space-between;
+            gap: 14px; height: 100%;
+        }
+        .empty-feature-card {
+            padding: 20px 22px; flex: 1;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .empty-feature-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .empty-feature-icon {
+            width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--muted); color: var(--muted-foreground);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, .06);
+        }
+        .empty-feature-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--foreground); }
+        .empty-feature-desc { margin: 0; font-size: 13px; line-height: 1.65; color: var(--muted-foreground); }
+        .empty-browse-card {
+            max-width: 560px; margin-top: 0; padding: 40px 32px 32px; text-align: center;
+        }
+        .empty-browse-card .empty-guide-icon { margin: 0 auto 20px; }
+        .empty-browse-title {
+            margin: 0 0 10px; font-size: 22px; line-height: 1.35;
+            font-weight: 700; color: var(--foreground);
+        }
+        .empty-browse-desc {
+            max-width: 440px; margin: 0 auto 24px; font-size: 14px; line-height: 1.75;
+            color: var(--muted-foreground);
+        }
+        .empty-browse-hint {
+            margin: 18px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted-foreground);
+            display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+        }
+        .empty-browse-hint svg { flex-shrink: 0; color: var(--muted-foreground); }
+        .empty-hint-key {
+            display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 5px;
+            font-size: 11px; font-weight: 600; color: var(--foreground);
+            background: var(--muted); border: 1px solid var(--border);
+        }
+        /* 编辑模式：新建分类卡片按钮 */
+        .add-category-card {
+            width: 100%; padding: 24px 20px; border-radius: var(--radius-2xl);
+            border: 2px dashed color-mix(in oklab, var(--primary) 35%, var(--border));
+            background: color-mix(in oklab, var(--card) 75%, transparent);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+            transition: all .2s ease; cursor: pointer;
+        }
+        .add-category-card:hover {
+            border-color: var(--primary);
+            background: color-mix(in oklab, var(--accent) 55%, transparent);
+        }
+        .add-category-card:active { transform: scale(.995); }
+        .add-category-head { display: flex; align-items: center; gap: 8px; }
+        .add-category-plus {
+            width: 28px; height: 28px; border-radius: 9999px;
+            background: var(--muted); color: var(--muted-foreground);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, .06);
+            transition: background-color .2s, color .2s;
+        }
+        .add-category-card:hover .add-category-plus { background: var(--menu-hover); color: var(--primary); }
+        .add-category-label { font-size: 16px; font-weight: 600; color: var(--foreground); transition: color .2s; }
+        .add-category-card:hover .add-category-label { color: var(--primary); }
+        .add-category-desc { font-size: 13px; line-height: 1.5; color: var(--muted-foreground); text-align: center; }
+        @media (max-width: 900px) {
+            .empty-guest-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .empty-guide-wrap { margin-top: 24px; }
+            .empty-guest-main { padding: 24px 20px; }
+            .empty-guest-head { align-items: flex-start; gap: 12px; margin-top: 16px; }
+            .empty-guide-icon { width: 48px; height: 48px; }
+            .empty-guest-title { font-size: 20px; }
+            .empty-guest-desc { margin: 16px 0 16px; }
+            .empty-browse-card { padding: 32px 20px 26px; }
+            .add-category-card { padding: 20px 16px; }
+            .add-category-desc { font-size: 12px; }
+        }
+        @media (max-width: 480px) {
+            .empty-actions { flex-direction: column; align-items: stretch; }
+            .empty-actions .empty-btn { width: 100%; }
+        }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -629,12 +786,106 @@ const HTML_CONTENT = `
     <main class="pt-36 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen">
         <!-- 添加分类按钮 (仅编辑模式显示) -->
         <div id="add-category-container" class="hidden mt-12 mb-8">
-            <button onclick="addCategory()" class="w-full py-4 rounded-[var(--radius-2xl)] border-2 border-dashed border-line dark:border-line text-muted-foreground hover:border-accent hover:text-accent dark:hover:border-accent dark:hover:text-accent hover:bg-[color-mix(in_oklab,var(--accent)_50%,transparent)] dark:hover:bg-[color-mix(in_oklab,var(--secondary)_50%,transparent)] transition-all flex items-center justify-center gap-2 group">
-                <div class="w-8 h-8 rounded-full bg-muted dark:bg-muted group-hover:bg-soft dark:group-hover:bg-soft flex items-center justify-center transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                </div>
-                <span class="font-medium text-lg">新建分类</span>
+            <button onclick="addCategory()" class="add-category-card">
+                <span class="add-category-head">
+                    <span class="add-category-plus" aria-hidden="true">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"></path></svg>
+                    </span>
+                    <span class="add-category-label">新建分类</span>
+                </span>
+                <span class="add-category-desc">点击添加新的导航分类分区，创建后可在分区内继续添加网址卡片</span>
             </button>
+        </div>
+
+        <!-- 空数据引导界面 -->
+        <div id="empty-guide-container" class="hidden">
+            <!-- 未登录空状态 -->
+            <section id="guest-empty-guide" class="empty-guide-wrap">
+                <div class="empty-guest-layout">
+                    <div class="empty-card empty-guest-main">
+                        <span class="empty-guest-badge">个人书签与常用网址导航</span>
+                        <div class="empty-guest-head">
+                            <div class="empty-guide-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M12 11v6M9 14h6"></path></svg>
+                            </div>
+                            <div>
+                                <h1 class="empty-guest-title">搭建你的专属个人导航页</h1>
+                                <p class="empty-guest-subtitle">归类常用网站、沉淀学习与工作链接，打开即用。</p>
+                            </div>
+                        </div>
+                        <p class="empty-guest-desc">登录后即可进入编辑模式新建分类与网址，也支持导入已有配置。</p>
+                        <div class="empty-guest-tags">
+                            <span class="empty-guest-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>新建分类</span>
+                            <span class="empty-guest-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>添加网址</span>
+                            <span class="empty-guest-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>导入配置</span>
+                        </div>
+                        <div class="empty-guest-tip">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                            <span>已有配置？登录后可在右上角「设置」中导入浏览器书签或 JSON 配置。</span>
+                        </div>
+                        <div class="empty-actions empty-guest-actions">
+                            <button onclick="toggleLogin()" class="empty-btn empty-btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                                <span>登录并开始搭建</span>
+                            </button>
+                        </div>
+                    </div>
+                    <aside class="empty-guest-features">
+                        <div class="empty-card empty-feature-card">
+                            <div class="empty-feature-head">
+                                <div class="empty-feature-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                </div>
+                                <h2 class="empty-feature-title">分类分区 + 快捷卡片</h2>
+                            </div>
+                            <p class="empty-feature-desc">像「推荐网站」这样按主题分组收纳站点，支持图标展示与一键直达。</p>
+                        </div>
+                        <div class="empty-card empty-feature-card">
+                            <div class="empty-feature-head">
+                                <div class="empty-feature-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4l-4-4m0 0l-4 4m4-4v12"></path></svg>
+                                </div>
+                                <h2 class="empty-feature-title">导入导出 + 一键检测</h2>
+                            </div>
+                            <p class="empty-feature-desc">通过右上角「设置」随时导入/导出 JSON 配置，或一键检测站点可用性。</p>
+                        </div>
+                        <div class="empty-card empty-feature-card">
+                            <div class="empty-feature-head">
+                                <div class="empty-feature-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                                </div>
+                                <h2 class="empty-feature-title">皮肤切换 + APP 视图</h2>
+                            </div>
+                            <p class="empty-feature-desc">自由切换主题皮肤、深色模式与紧凑 APP 视图，适配不同屏幕习惯。</p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- 已登录浏览空状态 -->
+            <section id="browse-empty-guide" class="empty-guide-wrap hidden">
+                <div class="empty-card empty-browse-card">
+                    <div class="empty-guide-icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M12 11v6M9 14h6"></path></svg>
+                    </div>
+                    <h1 class="empty-browse-title">导航页还是空的</h1>
+                    <p class="empty-browse-desc">进入编辑模式后，即可新建分类、添加常用网站，也可以导入已有的浏览器书签或 JSON 配置。</p>
+                    <div class="empty-actions">
+                        <button onclick="toggleEditMode()" class="empty-btn empty-btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                            <span>进入编辑模式</span>
+                        </button>
+                        <button onclick="importData()" class="empty-btn empty-btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4l-4-4m0 0l-4 4m4-4v12"></path></svg>
+                            <span>导入配置</span>
+                        </button>
+                    </div>
+                    <p class="empty-browse-hint">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                        <span>也可以从右上角 <span class="empty-hint-key">设置</span> → <span class="empty-hint-key">进入编辑模式</span> 切换</span>
+                    </p>
+                </div>
+            </section>
         </div>
 
         <!-- 内容渲染容器 -->
@@ -1619,8 +1870,38 @@ const HTML_CONTENT = `
         container.replaceChildren(fragment);
 
         if (renderButtons) renderCategoryButtons();
+
+        if (searchMode) {
+            const emptyGuide = document.getElementById('empty-guide-container');
+            if (emptyGuide) emptyGuide.classList.add('hidden');
+        } else {
+            updateEmptyGuide();
+        }
         
         setupScrollSpy();
+    }
+
+    function hasVisibleCategoriesForEmptyGuide() {
+        const keys = Object.keys(categories);
+        if (isEditMode || isLoggedIn) return keys.length > 0;
+        return keys.some(cat => categories[cat] && !categories[cat].isHidden);
+    }
+
+    function updateEmptyGuide() {
+        const container = document.getElementById('empty-guide-container');
+        if (!container) return;
+        const guestGuide = document.getElementById('guest-empty-guide');
+        const browseGuide = document.getElementById('browse-empty-guide');
+        if (!guestGuide || !browseGuide) return;
+
+        const isEmpty = !hasVisibleCategoriesForEmptyGuide();
+        const showGuide = isEmpty && !isEditMode;
+
+        container.classList.toggle('hidden', !showGuide);
+        if (!showGuide) return;
+
+        guestGuide.classList.toggle('hidden', isLoggedIn);
+        browseGuide.classList.toggle('hidden', !isLoggedIn);
     }
 
     function renderCategories() {
@@ -1970,6 +2251,7 @@ const HTML_CONTENT = `
             document.body.classList.remove('edit-mode');
             if(addCategoryContainer) addCategoryContainer.classList.add('hidden');
         }
+        updateEmptyGuide();
     }
     
     function loadSections() {
